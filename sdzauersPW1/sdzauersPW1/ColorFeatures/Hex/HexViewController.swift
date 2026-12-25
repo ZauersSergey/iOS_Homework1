@@ -12,27 +12,26 @@ class HexViewController: UIViewController {
         static let height: CGFloat = 44
         static let topPadding: CGFloat = 80
         static let horizontalPadding: CGFloat = 20
-        static let textfieldCornerRadius: CGFloat = 20
-        static let textfieldLeftViewWidth: CGFloat = 8
+        static let textFieldCornerRadius: CGFloat = 20
+        static let textFieldLeftViewWidth: CGFloat = 8
     }
     
     private var mainViewBackgroundColor: UIColor
     private let backgroundDidChange: (UIColor) -> Void
     
-    private lazy var textfield: UITextField = {
-        let textfield = UITextField()
+    private lazy var textField: UITextField = {
+        let textField = UITextField().forAutoLayout()
         
-        textfield.text = mainViewBackgroundColor.hexString
-        textfield.leftView = UIView(frame: CGRect(x: .zero, y: .zero, width: Constants.textfieldLeftViewWidth, height: .zero))
-        textfield.leftViewMode = .always
-        textfield.rightView = submitButton
-        textfield.rightViewMode = .always
-        textfield.backgroundColor = .systemGray6
-        textfield.placeholder = "Enter hex..."
-        textfield.layer.cornerRadius = Constants.textfieldCornerRadius
-        textfield.translatesAutoresizingMaskIntoConstraints = false
+        textField.text = mainViewBackgroundColor.hexString
+        textField.leftView = UIView(frame: CGRect(x: .zero, y: .zero, width: Constants.textFieldLeftViewWidth, height: .zero))
+        textField.leftViewMode = .always
+        textField.rightView = submitButton
+        textField.rightViewMode = .always
+        textField.backgroundColor = .systemGray6
+        textField.placeholder = "Enter hex..."
+        textField.layer.cornerRadius = Constants.textFieldCornerRadius
         
-        return textfield
+        return textField
     }()
     
     private lazy var submitButton: UIButton = {
@@ -46,7 +45,7 @@ class HexViewController: UIViewController {
     
     private lazy var submitAction = UIAction { [weak self] _ in
         guard let self else { return }
-        guard let text = textfield.text, let color = UIColor(hex: text) else {
+        guard let text = textField.text, let color = UIColor(hex: text) else {
             showErrorAlert()
             return
         }
@@ -68,13 +67,13 @@ class HexViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.addSubview(textfield)
+        view.addSubview(textField)
         
         NSLayoutConstraint.activate([
-            textfield.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.horizontalPadding),
-            textfield.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.horizontalPadding),
-            textfield.topAnchor.constraint(equalTo: view.topAnchor, constant: Constants.topPadding),
-            textfield.heightAnchor.constraint(equalToConstant: Constants.height)
+            textField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.horizontalPadding),
+            textField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.horizontalPadding),
+            textField.topAnchor.constraint(equalTo: view.topAnchor, constant: Constants.topPadding),
+            textField.heightAnchor.constraint(equalToConstant: Constants.height)
         ])
     }
     

@@ -13,8 +13,8 @@ final class CustomSlider: UIView {
         static let leadingAnchorConstant: CGFloat = 20
     }
     
-    private var slider = UISlider()
-    private var titleView = UILabel()
+    private var slider = UISlider().forAutoLayout()
+    private var titleView = UILabel().forAutoLayout()
     private var colorComponent: ColorComponent
     var valueChanged: ((Double) -> Void)?
 
@@ -47,7 +47,6 @@ final class CustomSlider: UIView {
     private func configureUI() {
         for view in [slider, titleView] {
             addSubview(view)
-            view.translatesAutoresizingMaskIntoConstraints = false
         }
 
         NSLayoutConstraint.activate([

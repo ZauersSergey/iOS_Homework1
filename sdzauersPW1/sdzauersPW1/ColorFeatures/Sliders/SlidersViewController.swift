@@ -32,8 +32,7 @@ final class SlidersViewController: UIViewController {
     }
 
     private func configure() {
-        let stack = UIStackView()
-        stack.translatesAutoresizingMaskIntoConstraints = false
+        let stack = UIStackView().forAutoLayout()
         stack.axis = .vertical
         view.addSubview(stack)
         stack.layer.cornerRadius = Constants.stackViewCornerRadius
